@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Kelompok 5 - Restful Booker" tests="8" time="33.628">
+  <testsuite name="API-01 Ping" id="772c7a2e-535a-4d3a-9af0-e1d26994baf3" timestamp="2026-12-31T03:41:19.984Z" tests="1" failures="0" errors="0" time="5.663">
+    <testcase name="HTTP 201" time="5.663" classname="Api01Ping"/>
+  </testsuite>
+  <testsuite name="API-02 Auth" id="2ec0a023-fa8c-44e4-b8b9-9e80e26a862e" timestamp="2026-12-31T03:41:19.984Z" tests="2" failures="0" errors="0" time="3.276">
+    <testcase name="HTTP 200" time="3.276" classname="Api02Auth"/>
+    <testcase name="Token autentikasi tersedia" time="3.276" classname="Api02Auth"/>
+  </testsuite>
+  <testsuite name="API-03 Create booking" id="be98e6a5-8e98-46dc-96f2-86a3cbea6cde" timestamp="2026-12-31T03:41:19.984Z" tests="4" failures="0" errors="0" time="3.663">
+    <testcase name="HTTP 200" time="3.663" classname="Api03CreateBooking"/>
+    <testcase name="Booking ID positif" time="3.663" classname="Api03CreateBooking"/>
+    <testcase name="Payload sesuai schema booking" time="3.663" classname="Api03CreateBooking"/>
+    <testcase name="Nilai setiap field sesuai payload" time="3.663" classname="Api03CreateBooking"/>
+  </testsuite>
+  <testsuite name="API-04 Read booking" id="aa4fdd40-06d5-475b-bf11-a1a498df3849" timestamp="2026-12-31T03:41:19.984Z" tests="3" failures="0" errors="0" time="4.678">
+    <testcase name="HTTP 200" time="4.678" classname="Api04ReadBooking"/>
+    <testcase name="Payload sesuai schema booking" time="4.678" classname="Api04ReadBooking"/>
+    <testcase name="Nilai setiap field sesuai payload" time="4.678" classname="Api04ReadBooking"/>
+  </testsuite>
+  <testsuite name="API-05 Update booking" id="b8f5a71b-f8ce-46a0-9627-6e9ad178d2ca" timestamp="2026-12-31T03:41:19.984Z" tests="3" failures="0" errors="0" time="4.740">
+    <testcase name="HTTP 200" time="4.740" classname="Api05UpdateBooking"/>
+    <testcase name="Payload sesuai schema booking" time="4.740" classname="Api05UpdateBooking"/>
+    <testcase name="Nilai setiap field sesuai payload" time="4.740" classname="Api05UpdateBooking"/>
+  </testsuite>
+  <testsuite name="API-06 Read updated booking" id="17ef3ab3-dbe7-4a39-824b-491d7592e723" timestamp="2026-12-31T03:41:19.984Z" tests="3" failures="0" errors="0" time="4.508">
+    <testcase name="HTTP 200" time="4.508" classname="Api06ReadUpdatedBooking"/>
+    <testcase name="Payload sesuai schema booking" time="4.508" classname="Api06ReadUpdatedBooking"/>
+    <testcase name="Nilai setiap field sesuai payload" time="4.508" classname="Api06ReadUpdatedBooking"/>
+  </testsuite>
+  <testsuite name="API-07 Delete booking" id="f90042f0-eed3-4499-8f1b-0616ae1e59e7" timestamp="2026-12-31T03:41:19.984Z" tests="1" failures="0" errors="0" time="3.615">
+    <testcase name="HTTP 201" time="3.615" classname="Api07DeleteBooking"/>
+  </testsuite>
+  <testsuite name="API-08 Read deleted booking" id="436d194a-dec5-43b7-99e2-b064c518aceb" timestamp="2026-12-31T03:41:19.984Z" tests="1" failures="0" errors="0" time="3.485">
+    <testcase name="HTTP 404" time="3.485" classname="Api08ReadDeletedBooking"/>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-31T03:41:19.984Z",
+  "requests": {
+    "total": 8,
+    "pending": 0,
+    "failed": 0
+  },
+  "assertions": {
+    "total": 18,
+    "pending": 0,
+    "failed": 0
+  },
+  "results": [
+    {
+      "request": "API-01 Ping",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "request": "API-02 Auth",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "pass": true
+        },
+        {
+          "name": "Token autentikasi tersedia",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "request": "API-03 Create booking",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "pass": true
+        },
+        {
+          "name": "Booking ID positif",
+          "pass": true
+        },
+        {
+          "name": "Payload sesuai schema booking",
+          "pass": true
+        },
+        {
+          "name": "Nilai setiap field sesuai payload",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "request": "API-04 Read booking",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "pass": true
+        },
+        {
+          "name": "Payload sesuai schema booking",
+          "pass": true
+        },
+        {
+          "name": "Nilai setiap field sesuai payload",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "request": "API-05 Update booking",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "pass": true
+        },
+        {
+          "name": "Payload sesuai schema booking",
+          "pass": true
+        },
+        {
+          "name": "Nilai setiap field sesuai payload",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "request": "API-06 Read updated booking",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "pass": true
+        },
+        {
+          "name": "Payload sesuai schema booking",
+          "pass": true
+        },
+        {
+          "name": "Nilai setiap field sesuai payload",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "request": "API-07 Delete booking",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "request": "API-08 Read deleted booking",
+      "status": 404,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "pass": true
+        }
+      ]
+    }
+  ],
+  "note": "Ekstrak dari Newman JSON reporter; token dan payload mentah tidak disertakan."
+}

@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-31T03:42:54.870Z",
+  "stats": {
+    "startTime": "2026-12-31T03:42:54.870Z",
+    "duration": 38907.639,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 6,
+    "flaky": 0
+  },
+  "tests": [
+    {
+      "case": "UI-01 Login valid",
+      "status": "unexpected",
+      "durationMs": 6454,
+      "error": "Error: locator.fill: Target crashed "
+    },
+    {
+      "case": "UI-02 Login password salah",
+      "status": "unexpected",
+      "durationMs": 5406,
+      "error": "Error: locator.fill: Target crashed "
+    },
+    {
+      "case": "UI-03 Akun terkunci",
+      "status": "unexpected",
+      "durationMs": 4676,
+      "error": "Error: locator.fill: Target crashed "
+    },
+    {
+      "case": "UI-04 Tambah dan hapus produk dari keranjang",
+      "status": "unexpected",
+      "durationMs": 5244,
+      "error": "Error: locator.fill: Target crashed "
+    },
+    {
+      "case": "UI-05 Checkout berhasil dan subtotal benar",
+      "status": "unexpected",
+      "durationMs": 5593,
+      "error": "Error: locator.fill: Target crashed "
+    },
+    {
+      "case": "UI-06 Checkout tanpa nama depan ditolak",
+      "status": "unexpected",
+      "durationMs": 5909,
+      "error": "Error: locator.fill: Target crashed "
+    }
+  ],
+  "note": "Extract dari Playwright JSON reporter. Browser crash sebelum assertion bisnis."
+}

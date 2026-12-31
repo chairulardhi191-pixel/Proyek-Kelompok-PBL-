@@ -1,0 +1,15 @@
+ID,Suite,Skenario,Hasil yang diharapkan,Hasil run awal
+UI-01,UI,Login valid,Inventory dan Products,FAIL - browser crash
+UI-02,UI,Password salah,Pesan username/password mismatch,FAIL - browser crash
+UI-03,UI,Akun terkunci,Pesan locked out,FAIL - browser crash
+UI-04,UI,Tambah dan hapus produk,Badge 1 lalu hilang,FAIL - browser crash
+UI-05,UI,Checkout berhasil,Subtotal benar dan thank you,FAIL - browser crash
+UI-06,UI,Nama depan kosong,First Name is required,FAIL - browser crash
+API-01,API,GET /ping,HTTP 201,PASS
+API-02,API,POST /auth,HTTP 200 dan token,PASS
+API-03,API,POST /booking,HTTP 200 dan ID serta payload,PASS
+API-04,API,GET /booking/id,HTTP 200 dan data create,PASS
+API-05,API,PUT /booking/id,HTTP 200 dan data update,PASS
+API-06,API,GET /booking/id,HTTP 200 dan data update tersimpan,PASS
+API-07,API,DELETE /booking/id,HTTP 201,PASS
+API-08,API,GET /booking/id setelah delete,HTTP 404,PASS

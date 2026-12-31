@@ -1,0 +1,380 @@
+{
+  "info": {
+    "name": "Kelompok 5 - Restful Booker",
+    "description": "Jalankan berurutan. Hanya booking yang dibuat pada run ini yang diubah/dihapus. Kredensial adalah akun publik demo.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://restful-booker.herokuapp.com"
+    },
+    {
+      "key": "firstName",
+      "value": ""
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "bookingId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "API-01 Ping",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/ping",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "ping"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.unset('token');",
+              "pm.collectionVariables.unset('bookingId');",
+              "pm.collectionVariables.set('firstName', 'PPL-' + pm.variables.replaceIn('{{$guid}}'));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', () => pm.response.to.have.status(201));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-02 Auth",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/auth",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "auth"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"password123\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "let d; try { d = pm.response.json(); } catch (e) { d = {}; }",
+              "pm.test('Token autentikasi tersedia', () => pm.expect(d.token).to.be.a('string').and.not.empty);",
+              "if (pm.response.code === 200 && typeof d.token === 'string' && d.token) { pm.collectionVariables.set('token', d.token); } else { pm.execution.setNextRequest(null); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-03 Create booking",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/booking",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "booking"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstname\": \"{{firstName}}\",\n  \"lastname\": \"Lima\",\n  \"totalprice\": 150,\n  \"depositpaid\": true,\n  \"bookingdates\": {\n    \"checkin\": \"2027-01-10\",\n    \"checkout\": \"2027-01-12\"\n  },\n  \"additionalneeds\": \"Breakfast\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "let d; try { d = pm.response.json(); } catch (e) { d = {}; }",
+              "pm.test('Booking ID positif', () => { pm.expect(d.bookingid).to.be.a('number'); pm.expect(d.bookingid).to.be.above(0); });",
+              "if (pm.response.code === 200 && Number.isInteger(d.bookingid) && d.bookingid > 0) { pm.collectionVariables.set('bookingId', d.bookingid); } else { pm.execution.setNextRequest(null); }",
+              "const expected = {\"firstname\": \"{{firstName}}\", \"lastname\": \"Lima\", \"totalprice\": 150, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2027-01-10\", \"checkout\": \"2027-01-12\"}, \"additionalneeds\": \"Breakfast\"};",
+              "const actual = d.booking;",
+              "pm.test('Payload sesuai schema booking', () => pm.expect(actual).to.have.jsonSchema({\"type\": \"object\", \"required\": [\"firstname\", \"lastname\", \"totalprice\", \"depositpaid\", \"bookingdates\", \"additionalneeds\"], \"properties\": {\"firstname\": {\"type\": \"string\"}, \"lastname\": {\"type\": \"string\"}, \"totalprice\": {\"type\": \"number\"}, \"depositpaid\": {\"type\": \"boolean\"}, \"bookingdates\": {\"type\": \"object\", \"required\": [\"checkin\", \"checkout\"], \"properties\": {\"checkin\": {\"type\": \"string\"}, \"checkout\": {\"type\": \"string\"}}}, \"additionalneeds\": {\"type\": \"string\"}}}));",
+              "pm.test('Nilai setiap field sesuai payload', () => {",
+              "  pm.expect(actual.firstname).to.eql(pm.collectionVariables.get('firstName'));",
+              "  ['lastname','totalprice','depositpaid','bookingdates','additionalneeds'].forEach(key => pm.expect(actual[key]).to.deep.eql(expected[key]));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-04 Read booking",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/booking/{{bookingId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "booking",
+            "{{bookingId}}"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "const expected = {\"firstname\": \"{{firstName}}\", \"lastname\": \"Lima\", \"totalprice\": 150, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2027-01-10\", \"checkout\": \"2027-01-12\"}, \"additionalneeds\": \"Breakfast\"};",
+              "const actual = pm.response.json();",
+              "pm.test('Payload sesuai schema booking', () => pm.expect(actual).to.have.jsonSchema({\"type\": \"object\", \"required\": [\"firstname\", \"lastname\", \"totalprice\", \"depositpaid\", \"bookingdates\", \"additionalneeds\"], \"properties\": {\"firstname\": {\"type\": \"string\"}, \"lastname\": {\"type\": \"string\"}, \"totalprice\": {\"type\": \"number\"}, \"depositpaid\": {\"type\": \"boolean\"}, \"bookingdates\": {\"type\": \"object\", \"required\": [\"checkin\", \"checkout\"], \"properties\": {\"checkin\": {\"type\": \"string\"}, \"checkout\": {\"type\": \"string\"}}}, \"additionalneeds\": {\"type\": \"string\"}}}));",
+              "pm.test('Nilai setiap field sesuai payload', () => {",
+              "  pm.expect(actual.firstname).to.eql(pm.collectionVariables.get('firstName'));",
+              "  ['lastname','totalprice','depositpaid','bookingdates','additionalneeds'].forEach(key => pm.expect(actual[key]).to.deep.eql(expected[key]));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-05 Update booking",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Cookie",
+            "value": "token={{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/booking/{{bookingId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "booking",
+            "{{bookingId}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstname\": \"{{firstName}}\",\n  \"lastname\": \"Lima\",\n  \"totalprice\": 200,\n  \"depositpaid\": true,\n  \"bookingdates\": {\n    \"checkin\": \"2027-01-10\",\n    \"checkout\": \"2027-01-12\"\n  },\n  \"additionalneeds\": \"Lunch\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "const expected = {\"firstname\": \"{{firstName}}\", \"lastname\": \"Lima\", \"totalprice\": 200, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2027-01-10\", \"checkout\": \"2027-01-12\"}, \"additionalneeds\": \"Lunch\"};",
+              "const actual = pm.response.json();",
+              "pm.test('Payload sesuai schema booking', () => pm.expect(actual).to.have.jsonSchema({\"type\": \"object\", \"required\": [\"firstname\", \"lastname\", \"totalprice\", \"depositpaid\", \"bookingdates\", \"additionalneeds\"], \"properties\": {\"firstname\": {\"type\": \"string\"}, \"lastname\": {\"type\": \"string\"}, \"totalprice\": {\"type\": \"number\"}, \"depositpaid\": {\"type\": \"boolean\"}, \"bookingdates\": {\"type\": \"object\", \"required\": [\"checkin\", \"checkout\"], \"properties\": {\"checkin\": {\"type\": \"string\"}, \"checkout\": {\"type\": \"string\"}}}, \"additionalneeds\": {\"type\": \"string\"}}}));",
+              "pm.test('Nilai setiap field sesuai payload', () => {",
+              "  pm.expect(actual.firstname).to.eql(pm.collectionVariables.get('firstName'));",
+              "  ['lastname','totalprice','depositpaid','bookingdates','additionalneeds'].forEach(key => pm.expect(actual[key]).to.deep.eql(expected[key]));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-06 Read updated booking",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/booking/{{bookingId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "booking",
+            "{{bookingId}}"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "const expected = {\"firstname\": \"{{firstName}}\", \"lastname\": \"Lima\", \"totalprice\": 200, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2027-01-10\", \"checkout\": \"2027-01-12\"}, \"additionalneeds\": \"Lunch\"};",
+              "const actual = pm.response.json();",
+              "pm.test('Payload sesuai schema booking', () => pm.expect(actual).to.have.jsonSchema({\"type\": \"object\", \"required\": [\"firstname\", \"lastname\", \"totalprice\", \"depositpaid\", \"bookingdates\", \"additionalneeds\"], \"properties\": {\"firstname\": {\"type\": \"string\"}, \"lastname\": {\"type\": \"string\"}, \"totalprice\": {\"type\": \"number\"}, \"depositpaid\": {\"type\": \"boolean\"}, \"bookingdates\": {\"type\": \"object\", \"required\": [\"checkin\", \"checkout\"], \"properties\": {\"checkin\": {\"type\": \"string\"}, \"checkout\": {\"type\": \"string\"}}}, \"additionalneeds\": {\"type\": \"string\"}}}));",
+              "pm.test('Nilai setiap field sesuai payload', () => {",
+              "  pm.expect(actual.firstname).to.eql(pm.collectionVariables.get('firstName'));",
+              "  ['lastname','totalprice','depositpaid','bookingdates','additionalneeds'].forEach(key => pm.expect(actual[key]).to.deep.eql(expected[key]));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-07 Delete booking",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Cookie",
+            "value": "token={{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/booking/{{bookingId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "booking",
+            "{{bookingId}}"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', () => pm.response.to.have.status(201));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-08 Read deleted booking",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/booking/{{bookingId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "booking",
+            "{{bookingId}}"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404', () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+name: PPL Automated Testing
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependency
+        run: npm ci --no-audit --no-fund
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Prepare reports
+        run: mkdir -p reports
+      - name: UI tests (headless)
+        run: npm run test:ui
+      - name: API tests
+        if: ${{ !cancelled() }}
+        run: npm run test:api
+      - name: Test summary
+        if: ${{ !cancelled() }}
+        run: |
+          npm run report
+          cat reports/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload test artifacts
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: kelompok-5-test-results
+          path: |
+            reports/
+            playwright-report/
+            test-results/
+          if-no-files-found: warn
